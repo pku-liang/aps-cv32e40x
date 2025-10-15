@@ -27,7 +27,7 @@ package cv32e40x_rvfi_pkg;
   parameter STAGE_WB      = 3;
   parameter STAGE_WB_PAST = 4;
 
-  parameter NMEM = 128;   // Maximum number of memory transactions per instruction is currently 13 when ZC_EXT=1
+  parameter NMEM = 1;   // Maximum number of memory transactions per instruction is currently 13 when ZC_EXT=1
 
   typedef enum logic [1:0] { // Memory error types
     MEM_ERR_IO_ALIGN          = 2'h0,
@@ -112,7 +112,7 @@ package cv32e40x_rvfi_pkg;
 
   typedef struct packed {
     logic [10:0] cause;
-    logic        interrupt;
+    logic        interrupt_;
     logic        exception;
     logic        intr;
   } rvfi_intr_t;
@@ -139,7 +139,7 @@ package cv32e40x_rvfi_pkg;
     int              c_line;
     logic [31:0]     addr;
     logic [31:0]     mcode;
-    bit [32*16-1:0]  asm;
+    bit [32*16-1:0]  asm_;
   } trace_t;
 
 endpackage // cv32e40x_rvfi_pkg

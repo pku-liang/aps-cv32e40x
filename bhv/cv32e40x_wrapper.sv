@@ -40,7 +40,7 @@
   `include "cv32e40x_parameter_sva.sv"
 `endif
 
-`include "cv32e40x_wrapper.vh"
+`include "include/cv32e40x_wrapper.vh"
 `include "cv32e40x_core_log.sv"
 `include "cv32e40x_dbg_helper.sv"
 
@@ -56,7 +56,7 @@ module cv32e40x_wrapper
   parameter a_ext_e      A_EXT                        = A_NONE,
   parameter b_ext_e      B_EXT                        = B_NONE,
   parameter m_ext_e      M_EXT                        = M,
-  parameter bit          X_EXT                        = 0,
+  parameter bit          X_EXT                        = 1,
   parameter int unsigned X_NUM_RS                     = 2,
   parameter int unsigned X_ID_WIDTH                   = 4,
   parameter int unsigned X_MEM_WIDTH                  = 32,
@@ -543,6 +543,7 @@ endgenerate
 
 `endif //  `ifndef COREV_ASSERT_OFF
 
+`ifndef SYNTHESIS
     cv32e40x_core_log
      #(   .ENABLE                ( CORE_LOG_ENABLE       ),
           .RV32                  ( RV32                  ),
@@ -583,7 +584,7 @@ endgenerate
          .rst_ni                   ( rst_ni                                                               ),
 
          // Non-pipeline Probes
-         .m_c_obi_instr_if         ( core_i.m_c_obi_instr_if                                              ),
+         //.m_c_obi_instr_if         ( core_i.m_c_obi_instr_if                                              ),
 
          // IF Probes
          .if_valid_i               ( core_i.if_stage_i.if_valid_o                                         ),
@@ -839,6 +840,8 @@ endgenerate
          ,`RVFI_TIEOFF
 `endif
          );
+
+`endif
 
 
     // instantiate the core

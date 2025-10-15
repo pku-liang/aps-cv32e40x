@@ -44,7 +44,7 @@ module cv32e40x_core import cv32e40x_pkg::*;
   parameter pma_cfg_t                   PMA_CFG[PMA_NUM_REGIONS-1:0]            = '{default:PMA_R_DEFAULT},
   parameter bit                         CLIC                                    = 0,
   parameter int unsigned                CLIC_ID_WIDTH                           = 5,
-  parameter bit                         X_EXT                                   = 0,
+  parameter bit                         X_EXT                                   = 1,//default 0
   parameter int unsigned                X_NUM_RS                                = 2,
   parameter int unsigned                X_ID_WIDTH                              = 4,
   parameter int unsigned                X_MEM_WIDTH                             = 32,

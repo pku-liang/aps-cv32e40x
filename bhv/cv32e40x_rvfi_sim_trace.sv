@@ -53,7 +53,7 @@ module cv32e40x_rvfi_sim_trace
                                        c_line : -1,
                                        addr   : 'x,
                                        mcode  : 'x,
-                                       asm    : "NA"};
+                                       asm_    : "NA"};
 
   trace_t itrace, tmp_trace;
   trace_t imap[int];

@@ -31,7 +31,7 @@ module cv32e40x_rvfi
    input logic                                rst_ni,
 
    // Non-pipeline Probes
-   cv32e40x_if_c_obi.monitor                  m_c_obi_instr_if,
+   // cv32e40x_if_c_obi.monitor                  m_c_obi_instr_if,
 
    //// IF Probes ////
    input logic                                if_valid_i,
@@ -599,6 +599,8 @@ module cv32e40x_rvfi
    output logic        [31:0]                 rvfi_csr_mstateen3h_wdata
 );
 
+`include "cv32e40x_rvfi_trace.svh"
+
   // Propagating from ID stage
   logic [3:0] [31:0] pc_wdata;
   logic [4:0]        debug_mode;
@@ -745,25 +747,25 @@ module cv32e40x_rvfi
   assign insn_csr    = rvfi_insn[31:20];
 
 
-  cv32e40x_rvfi_instr_obi
-  rvfi_instr_obi_i
-  (
-    .clk                        ( clk_i                         ),
-    .rst_n                      ( rst_ni                        ),
-
-    .prefetch_valid_i           ( prefetch_valid_if_i           ),
-    .prefetch_ready_i           ( prefetch_ready_if_i           ),
-    .prefetch_addr_i            ( prefetch_addr_if_i            ),
-    .prefetch_compressed_i      ( prefetch_compressed_if_i      ),
-    .kill_if_i                  ( ctrl_fsm_i.kill_if            ),
-    .mpu_status_i               ( mpu_status_i                  ),
-    .prefetch_trans_valid_i     ( prefetch_trans_valid_i        ),
-    .prefetch_trans_ready_i     ( prefetch_trans_ready_i        ),
-    .prefetch_resp_valid_i      ( prefetch_resp_valid_i         ),
-    .m_c_obi_instr_if           ( m_c_obi_instr_if              ),
-
-    .obi_instr                  ( obi_instr_if                  )
-  );
+  // cv32e40x_rvfi_instr_obi
+  // rvfi_instr_obi_i
+  // (
+  //   .clk                        ( clk_i                         ),
+  //   .rst_n                      ( rst_ni                        ),
+// 
+  //   .prefetch_valid_i           ( prefetch_valid_if_i           ),
+  //   .prefetch_ready_i           ( prefetch_ready_if_i           ),
+  //   .prefetch_addr_i            ( prefetch_addr_if_i            ),
+  //   .prefetch_compressed_i      ( prefetch_compressed_if_i      ),
+  //   .kill_if_i                  ( ctrl_fsm_i.kill_if            ),
+  //   .mpu_status_i               ( mpu_status_i                  ),
+  //   .prefetch_trans_valid_i     ( prefetch_trans_valid_i        ),
+  //   .prefetch_trans_ready_i     ( prefetch_trans_ready_i        ),
+  //   .prefetch_resp_valid_i      ( prefetch_resp_valid_i         ),
+  //   .m_c_obi_instr_if           ( m_c_obi_instr_if              ),
+// 
+  //   .obi_instr                  ( obi_instr_if                  )
+  // );
 
   cv32e40x_rvfi_data_obi
   rvfi_data_obi_i
@@ -1095,7 +1097,7 @@ module cv32e40x_rvfi
         // The in trap signal is set for the first instruction of interrupt- and exception handlers (not debug handler)
         if (pc_mux_interrupt || pc_mux_nmi || pc_mux_exception) begin
           in_trap[STAGE_IF].intr      <= 1'b1;
-          in_trap[STAGE_IF].interrupt <= pc_mux_interrupt || pc_mux_nmi;
+          in_trap[STAGE_IF].interrupt_ <= pc_mux_interrupt || pc_mux_nmi;
           in_trap[STAGE_IF].exception <= pc_mux_exception;
           in_trap[STAGE_IF].cause     <= ctrl_fsm_i.csr_cause.exception_code;
         end

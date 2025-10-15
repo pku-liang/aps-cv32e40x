@@ -103,7 +103,12 @@ module cv32e40x_sleep_unit import cv32e40x_pkg::*;
   // Fetch enable for Controller
   assign fetch_enable_o = fetch_enable_q;
 
+`ifdef SYNTHESIS
+  // Disable sleep unit in synthesis, need PDK support
+  assign clk_gated_o = clk_ungated_i;
+`else
   // Main clock gate of CV32E40P
+  // This cannot be used in synthesis!!!
   cv32e40x_clock_gate
     #(.LIB (LIB))
   core_clock_gate_i
@@ -113,5 +118,15 @@ module cv32e40x_sleep_unit import cv32e40x_pkg::*;
     .scan_cg_en_i ( scan_cg_en_i    ),
     .clk_o        ( clk_gated_o     )
   );
+`endif
+
+`ifdef USE_IHP130_CLOCK_GATE
+// Still testing...
+  sg13g2_lgcp_1 clk_gate(
+    .GCLK(clk_gated_o), // output
+    .GATE(clock_en || scan_cg_en_i),  // input
+    .CLK(clk_ungated_i) // input
+  );
+`endif
 
 endmodule

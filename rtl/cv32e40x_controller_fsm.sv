@@ -333,6 +333,16 @@ module cv32e40x_controller_fsm import cv32e40x_pkg::*;
   //   M      |   1     |      0     | Debug entry
   //   M      |   1     |      1     | Debug entry (restart from dm_halt_addr_i)
   //
+logic [31:0] ex_wb_pipe_i_pc = ex_wb_pipe_i.pc;
+logic sys_en = ex_wb_pipe_i.sys_en;
+logic sys_ecall_insn = ex_wb_pipe_i.sys_ecall_insn;
+logic sys_ebrk_insn = ex_wb_pipe_i.sys_ebrk_insn;
+logic ebreakm = dcsr_i.ebreakm;
+logic [1:0] mpu_status = ex_wb_pipe_i.instr.mpu_status;
+logic bus_resp_err = ex_wb_pipe_i.instr.bus_resp.err;
+logic illegal_insn = ex_wb_pipe_i.illegal_insn;
+logic instr_valid = ex_wb_pipe_i.instr_valid;
+
   assign exception_in_wb = ((ex_wb_pipe_i.instr.mpu_status != MPU_OK)                                                      ||
                              ex_wb_pipe_i.instr.bus_resp.err                                                               ||
                              ex_wb_pipe_i.illegal_insn                                                                     ||

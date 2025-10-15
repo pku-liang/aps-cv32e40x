@@ -129,7 +129,7 @@ module cv32e40x_rvfi_sva
     @(posedge clk_i) disable iff (!rst_ni)
     rvfi_intr.intr
       |->
-        (rvfi_intr.interrupt ||
+        (rvfi_intr.interrupt_ ||
         rvfi_intr.exception);
   endproperty : p_rvfi_intr_interrupt_exception
 
